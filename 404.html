@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOPI VIRTUAL</title>
+<meta name="robots" content="noindex">
 <script>
 // GitHub Pages (stage) neumí přesměrování – tahle stránka se ukáže u neexistující adresy.
-// /hopi-test/spoluprace/ridic → /hopi-test/#spoluprace/ridic, cokoli jiného → úvodní stránka.
+// /hopi-test/spoluprace/ridic → /hopi-test/#spoluprace/ridic, /hopi-test/produkt/12-x → /hopi-test/#product?id=12,
+// /hopi-test/objednavka/<kód> → /hopi-test/#objednavka/<kód> (hodnocení objednávky),
+// cokoli jiného → úvodní stránka. (Web pak adresu sám přepíše na čistou.)
 (function(){
   var p=decodeURIComponent(location.pathname);
   var m=p.match(/^(.*\/)spoluprace\/(ridic|řidič|firma)\/?$/i);
-  var base=m?m[1]:(p.match(/^\/[^\/]+\//)&&location.hostname.indexOf('github.io')>-1?p.match(/^\/[^\/]+\//)[0]:'/');
-  location.replace(base+(m?'#spoluprace/'+(/firma/i.test(m[2])?'firma':'ridic'):''));
+  var pr=p.match(/^(.*\/)produkt\/(\d+)(?:-[^\/]*)?\/?$/i);
+  var ob=p.match(/^(.*\/)objednavka\/([A-Za-z0-9]{24,64})\/?$/);
+  var gh=p.match(/^\/[^\/]+\//)&&location.hostname.indexOf('github.io')>-1?p.match(/^\/[^\/]+\//)[0]:'/';
+  var base=m?m[1]:(pr?pr[1]:(ob?ob[1]:gh));
+  location.replace(base+location.search+(m?'#spoluprace/'+(/firma/i.test(m[2])?'firma':'ridic'):(pr?'#product?id='+pr[2]:(ob?'#objednavka/'+ob[2]:''))));
 })();
 </script>
 </head>
