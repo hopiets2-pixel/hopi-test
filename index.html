@@ -1723,6 +1723,16 @@ body.ac-lock{overflow:hidden}
 
 <div id="app"></div>
 
+<script>
+// Jen na stage: chyba JavaScriptu se ukáže přímo na stránce (pro diagnostiku z mobilu)
+(function(){try{if(!/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname))return;
+var list=[];function show(m){list.push(String(m).slice(0,400));var el=document.getElementById('hvErrBox');
+if(!el){if(!document.body){setTimeout(function(){show('')},300);list.pop();return}el=document.createElement('pre');el.id='hvErrBox';el.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483647;background:#300;color:#fff;border:2px solid #f44;padding:10px;font:12px/1.4 monospace;white-space:pre-wrap;max-height:60vh;overflow:auto;border-radius:4px';document.body.appendChild(el)}
+el.textContent='⚠️ Chyba na stage (pošli screenshot):\n\n'+list.filter(Boolean).join('\n\n')}
+window.addEventListener('error',function(e){show((e.message||'chyba')+(e.filename?' @'+String(e.filename).split('/').pop()+':'+e.lineno+':'+e.colno:'')+(e.error&&e.error.stack?'\n'+String(e.error.stack).split('\n').slice(0,4).join('\n'):''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('Promise: '+(r&&(r.message||r))+(r&&r.stack?'\n'+String(r.stack).split('\n').slice(0,4).join('\n'):''))});
+window.hvStageErr=show;}catch(e){}})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // ============== SUPABASE KONFIGURACE ==============
@@ -3929,13 +3939,25 @@ async function hvBoot(){
     try{_loadAppSettingsFromLocalStorage();fastSig=hvBootSig();render()}catch(e){console.warn('Rychlé vykreslení:',e);fastSig=null}
   }
   // vše najednou: přihlášení + nastavení + produkty + objednávky
-  await Promise.all([
+  const names=['přihlášení','nastavení','produkty','objednávky'], pending=new Set(names);
+  const jobs=[
     checkAdminSession().then(()=>hvHandleAuthLinkOnBoot()), // admin / zákazník / nikdo; návrat z e-mailu
     loadAppSettings(),         // ← KRITICKÉ — musí být před render (zákazník potřebuje vědět, jestli je GoPay aktivní)
     syncProductsFromSupabase(),
     syncOrdersFromSupabase()
-  ]);
-  if(fastSig===null||hvBootSig()!==fastSig)render();
+  ].map((p,i)=>Promise.resolve(p).finally(()=>pending.delete(names[i])));
+  // pojistka: když se data nenačtou do 6 s, stránka se vykreslí s tím, co je (a po načtení se překreslí)
+  const guard=setTimeout(()=>{
+    const app=document.getElementById('app');
+    if(app&&!app.innerHTML.trim()){try{render();fastSig=hvBootSig()}catch(e){console.error('Záložní vykreslení:',e)}}
+    try{if(pending.size&&window.hvStageErr)window.hvStageErr('Pomalé načítání (6 s): '+[...pending].join(', '))}catch(e){}
+  },6000);
+  const res=await Promise.allSettled(jobs);
+  clearTimeout(guard);
+  res.forEach((r,i)=>{if(r.status==='rejected'){console.error('Načtení při startu selhalo ('+i+'):',r.reason);try{window.hvStageErr&&window.hvStageErr('Start '+i+': '+(r.reason&&(r.reason.stack||r.reason.message)||r.reason))}catch(e){}}});
+  if(fastSig===null||hvBootSig()!==fastSig){
+    try{render()}catch(e){console.error('Vykreslení selhalo:',e);try{window.hvStageErr&&window.hvStageErr('render: '+(e&&e.stack||e))}catch(_){}}
+  }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hvBoot);else hvBoot();
 window.addEventListener('load',hvBoot); // pojistka
