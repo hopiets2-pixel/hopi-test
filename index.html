@@ -1224,7 +1224,7 @@ body.ac-lock{overflow:hidden}
 .co-mini div{flex:1;min-width:0}.co-mini div b{display:block;font-weight:700}.co-mini div small{color:var(--muted);font-size:12px}
 .co-mini .p{font-family:'Archivo Black',sans-serif;white-space:nowrap}
 .co-acc{display:none}
-body.hv-nochat #chat-application,body.hv-nochat #smartsupp-widget-container{display:none!important}
+body.hv-nochat #chat-application,body.hv-nochat #smartsupp-widget-container,body.hv-nochat iframe[id^="chat-application"],body.hv-nochat div[id^="smartsupp"],body.hv-nochat [id*="smartsupp" i]{display:none!important}
 .co-top-items{display:none}
 .co-top-items .co-mini:last-child{border-bottom:0}
 @media(max-width:900px){.co-top-items{display:block}.ck-side .co-items-side{display:none}}
@@ -1272,6 +1272,11 @@ body.hv-nochat #chat-application,body.hv-nochat #smartsupp-widget-container{disp
 .co-promo.open .frm{display:flex}.co-promo.open .row span:last-child{display:none}
 .co-promo input{flex:1;min-width:0;height:44px;background:#0b0b0b;border:1px solid #2a2a2a;padding:0 12px;color:#fff;font-size:15px;text-transform:uppercase;letter-spacing:.08em;outline:none}
 .co-promo input:focus{border-color:var(--green-glow)}
+.co-promo input::placeholder,.ck-promo input::placeholder{text-transform:none;letter-spacing:0;color:#777}
+.co-promo button.go{flex-shrink:0;padding:0 14px}
+.ck-promo .promo-form{display:flex;gap:8px}
+.ck-promo .promo-form input{flex:1;min-width:0;height:44px;font-family:Archivo,sans-serif;font-size:15px;border-radius:4px;letter-spacing:.06em}
+.ck-promo .promo-form button{height:44px;border-radius:4px;flex-shrink:0}
 .co-promo button.go{height:44px;padding:0 16px;background:var(--green-btn);color:#fff;font-weight:800;font-size:13px;border:0;cursor:pointer;text-transform:uppercase;letter-spacing:.05em}
 .co-promo .msg{display:none;font-size:12.5px;color:#ff8a80;padding:0 13px 10px}
 .co-promo.err{border-color:var(--red);animation:coShake .4s}.co-promo.err .msg{display:block}
@@ -5014,9 +5019,9 @@ function viewCheckout(){
             <div class="summary-row" style="margin-top:10px"><span class="k">Mezisoučet</span><span>${formatPrice(subtotal)} Kč</span></div>
             <div id="sumDiscount"></div><div id="sumDiscNote"></div>
             <div class="summary-row"><span class="k">Doprava</span><span id="sumShip">${shipDefault===0?'Zdarma':formatPrice(shipDefault)+' Kč'}</span></div>
-            <div id="sumFree"></div>
             <div class="summary-row" id="codRow" style="display:none"><span class="k">Dobírka</span><span>39 Kč</span></div>
             <div class="summary-row" id="tipRow" style="display:none"><span class="k">💚 Spropitné</span><span id="sumTip">0 Kč</span></div>
+            <div id="sumFree"></div>
             ${hvCoPromoHtml()}
             <div class="summary-row total"><span>Celkem<small class="co-sub" id="coTotalSub">vč. dopravy</small></span><span style="text-align:right"><span class="co-total-v" id="sumTotal">${formatPrice(Math.max(0,subtotal-calcDiscount(getAppliedPromo(),subtotal))+shipDefault)} Kč</span><br><span id="coSave"></span></span></div>
             <div class="co-terms">
@@ -5136,7 +5141,7 @@ function hvCoPromoHtml(){
   const ap=getAppliedPromo();
   return `<div class="co-promo${ap?' on':''}" id="coPromo">
     <button type="button" class="row" onclick="hvCoPromoOpen()">🏷️ <span>Mám slevový kód</span><span>Přidat</span></button>
-    <div class="frm"><input type="text" id="coPromoIn" placeholder="Zadej kód" autocomplete="off" maxlength="20" aria-label="Slevový kód" onkeydown="if(event.key==='Enter'){event.preventDefault();hvCoPromoApply()}"><button type="button" class="go" onclick="hvCoPromoApply()">Použít</button></div>
+    <div class="frm"><input type="text" id="coPromoIn" placeholder="Zadej slevový kód" autocomplete="off" maxlength="20" aria-label="Slevový kód" onkeydown="if(event.key==='Enter'){event.preventDefault();hvCoPromoApply()}"><button type="button" class="go" onclick="hvCoPromoApply()">Použít</button></div>
     <div class="msg" id="coPromoMsg" role="alert"></div>
     <div class="onr">✅ Kód <b id="coPromoCode">${ap?escapeHtml(ap.code):''}</b><span id="coPromoVal">${ap?(ap.type==='percent'?'· −'+ap.value+' %':'· −'+formatPrice(ap.value)+' Kč'):''}</span><button type="button" onclick="hvCoPromoRemove()">Odebrat</button></div>
   </div>`;
@@ -8089,23 +8094,26 @@ function hvCartSummaryHtml(v2){
   const q=hvLocalQuote({ship:'zasilkovna',pay:''});
   const ap=getAppliedPromo();
   const u=getUser(); const L=_hvMyLoyalty;
-  return `
-    <div class="summary-row"><span class="k">Mezisoučet</span><span>${formatPrice(q.goods)} Kč</span></div>
-    ${v2&&!ap?'<details class="ck-promo"><summary>🏷️ Mám slevový kód<span>Přidat</span></summary>':''}<div class="promo-box">
+  const PROMO=`    ${v2&&!ap?'<details class="ck-promo"><summary>🏷️ Mám slevový kód<span>Přidat</span></summary>':''}<div class="promo-box">
       ${ap?`<div class="promo-on"><div><div class="promo-k">Aktivní slevový kód</div><div class="promo-v">${escapeHtml(ap.code)} · ${ap.type==='percent'?ap.value+' %':formatPrice(ap.value)+' Kč'} sleva</div></div>
         <button type="button" class="promo-x" onclick="removePromo()">Odstranit</button></div>`
       :`<div class="promo-k">Máš slevový kód?</div>
         <form onsubmit="event.preventDefault();applyPromoCode()" class="promo-form">
-          <input type="text" id="promoInput" placeholder="ZADEJ KÓD" autocomplete="off" maxlength="20" aria-label="Slevový kód">
+          <input type="text" id="promoInput" placeholder="Zadej slevový kód" autocomplete="off" maxlength="20" aria-label="Slevový kód">
           <button type="submit">Uplatnit</button>
         </form>`}
     </div>${v2&&!ap?'</details>':''}
+`;
+  return `
+    <div class="summary-row"><span class="k">Mezisoučet</span><span>${formatPrice(q.goods)} Kč</span></div>
+    ${v2?'':PROMO}
     ${u&&L&&L.enabled&&L.current&&L.current.percent>0&&q.applied!=='loyalty'&&!(q.promo&&q.promo.valid)?`<p class="sum-note">Máš věrnostní slevu ${escapeHtml(L.current.name)} · ${L.current.percent} %.</p>`:''}
     ${q.discount>0?`<div class="summary-row"><span class="k" style="color:var(--green-glow)">${hvDiscountLabel(q)}</span><span style="color:var(--green-glow)">−${formatPrice(q.discount)} Kč</span></div>`:''}
     ${hvDiscountNote(q)?`<p class="sum-note">${hvDiscountNote(q)}</p>`:''}
     <div class="summary-row"><span class="k">Doprava</span><span>${q.shipping.price===0?'Zdarma':'od '+formatPrice(q.shipping.price)+' Kč'}</span></div>
     ${v2?'':hvFreeShipHtml(q)}
     ${!u&&L===null&&getAppSetting('hopi_loyalty',null)&&getAppSetting('hopi_loyalty').enabled?`<p class="sum-note"><a onclick="openAuth('login')">Přihlas se</a> a uplatni věrnostní slevu.</p>`:''}
+    ${v2?PROMO:''}
     <div class="summary-row total"><span>Celkem${v2?'<small class="co-sub">Dopravu vybereš v dalším kroku</small>':''}</span><span${v2?` class="co-total-v" id="ckTot" data-to="${q.total}"`:''}>${formatPrice(q.total)} Kč</span></div>`;
 }
 
