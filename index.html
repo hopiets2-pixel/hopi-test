@@ -11,18 +11,18 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--seo-->
-<title>HOPI VIRTUAL merch – trička, kšiltovky a doplňky | e-shop</title>
-<meta name="description" content="Oficiální merch HOPI VIRTUAL – trička, kšiltovky a doplňky virtuální kamionové firmy z ETS2. Prémiové materiály a rychlé doručení po ČR a SR.">
+<title>HOPI VIRTUAL – oficiální e-shop | trička a kšiltovky z ETS2</title>
+<meta name="description" content="Oficiální e-shop virtuální kamionové firmy HOPI VIRTUAL z Euro Truck Simulatoru 2. Trička, kšiltovky a doplňky s logem HOPI, rychlé doručení po ČR i SR.">
 <link rel="canonical" href="https://eshophopivirtual.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HOPI VIRTUAL">
 <meta property="og:locale" content="cs_CZ">
-<meta property="og:title" content="HOPI VIRTUAL merch – trička, kšiltovky a doplňky | e-shop">
-<meta property="og:description" content="Oficiální merch HOPI VIRTUAL – trička, kšiltovky a doplňky virtuální kamionové firmy z ETS2. Prémiové materiály a rychlé doručení po ČR a SR.">
+<meta property="og:title" content="HOPI VIRTUAL – oficiální e-shop | trička a kšiltovky z ETS2">
+<meta property="og:description" content="Oficiální e-shop virtuální kamionové firmy HOPI VIRTUAL z Euro Truck Simulatoru 2. Trička, kšiltovky a doplňky s logem HOPI, rychlé doručení po ČR i SR.">
 <meta property="og:url" content="https://eshophopivirtual.com/">
 <meta property="og:image" content="https://eshophopivirtual.com/logo-hero.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json" id="hvLdSite">{"@context":"https://schema.org","@graph":[{"@type":["Organization","OnlineStore"],"@id":"https://eshophopivirtual.com/#org","name":"HOPI VIRTUAL","url":"https://eshophopivirtual.com/","logo":"https://eshophopivirtual.com/logo-hero.png","image":"https://eshophopivirtual.com/logo-hero.png","description":"HOPI VIRTUAL je česká virtuální kamionová firma (VTC) v Euro Truck Simulator 2. Jezdíme společné konvoje, pořádáme eventy a nabíráme nové řidiče. V oficiálním e-shopu prodáváme merch firmy: trička, kšiltovky, samolepky a další doplňky – pro řidiče, fanoušky i jako dárek pro hráče ETS2.","email":"eshophopivirtual@gmail.com","areaServed":["CZ","SK"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"eshophopivirtual@gmail.com","availableLanguage":["cs","sk"]}},{"@type":"WebSite","@id":"https://eshophopivirtual.com/#web","name":"HOPI VIRTUAL","url":"https://eshophopivirtual.com/","inLanguage":"cs","publisher":{"@id":"https://eshophopivirtual.com/#org"}}]}</script>
+<script type="application/ld+json" id="hvLdSite">{"@context":"https://schema.org","@graph":[{"@type":["Organization","OnlineStore"],"@id":"https://eshophopivirtual.com/#org","name":"HOPI VIRTUAL","url":"https://eshophopivirtual.com/","logo":"https://eshophopivirtual.com/logo-hero.png","image":"https://eshophopivirtual.com/logo-hero.png","description":"HOPI VIRTUAL je česká virtuální kamionová firma (VTC) v Euro Truck Simulator 2. Jezdíme společné konvoje, pořádáme eventy a nabíráme nové řidiče. V oficiálním e-shopu prodáváme merch firmy: trička, kšiltovky, samolepky a další doplňky – pro řidiče, fanoušky i jako dárek pro hráče ETS2.","email":"eshophopivirtual@gmail.com","areaServed":["CZ","SK"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"eshophopivirtual@gmail.com","availableLanguage":["cs","sk"]}},{"@type":"WebSite","@id":"https://eshophopivirtual.com/#web","name":"HOPI VIRTUAL","alternateName":["HOPI VIRTUAL e-shop","HOPI VIRTUAL merch","eshophopivirtual.com"],"url":"https://eshophopivirtual.com/","inLanguage":"cs","publisher":{"@id":"https://eshophopivirtual.com/#org"}}]}</script>
 <!--/seo-->
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2029,7 +2029,7 @@ const SUPABASE_KEY = HOPI_IS_STAGE
 // Ve testovacím prostředí se nevolají služby, které by dělaly skutečné věci
 // (faktury v iDokladu, zásilky v Zásilkovně, newsletter v Ecomailu).
 // Pojistka MUSÍ být nainstalovaná před createClient – Supabase si fetch uloží při vytvoření.
-const HOPI_STAGE_BLOCKED = ['idoklad-create-invoice','idoklad-send-invoice-email','create-packeta-shipment','ecomail-subscribe','ecomail-get-lists'];
+const HOPI_STAGE_BLOCKED = ['idoklad-create-invoice','idoklad-send-invoice-email','create-packeta-shipment','packeta-tracking','ecomail-subscribe','ecomail-get-lists'];
 if(HOPI_IS_STAGE){
   const _fetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
@@ -4082,7 +4082,7 @@ const HV_FAQ=[{"q": "Co je HOPI VIRTUAL?", "a": "HOPI VIRTUAL je česká virtuá
 const HV_SEO_INDEX=['home','product','info','spoluprace/ridic','spoluprace/firma','odstoupeni'];
 // Titulek produktu do ~60 znaků: značka jen když v názvu chybí (stejně jako productTitle v seo.ts)
 function hvProductTitle(n){if(!/hopi/i.test(n))return n+' | HOPI VIRTUAL merch';return n.length<=42?n+' | oficiální merch':n}
-const HV_SEO_DESC='Oficiální merch HOPI VIRTUAL – trička, kšiltovky a doplňky virtuální kamionové firmy z ETS2. Prémiové materiály a rychlé doručení po ČR a SR.';
+const HV_SEO_DESC='Oficiální e-shop virtuální kamionové firmy HOPI VIRTUAL z Euro Truck Simulatoru 2. Trička, kšiltovky a doplňky s logem HOPI, rychlé doručení po ČR i SR.';
 function hvSeoMeta(sel,attr,name,val){
   let el=document.head.querySelector(sel);
   if(val==null){if(el)el.remove();return}
@@ -4116,7 +4116,7 @@ function hvMerchantLd(price,settings,sc,root){
 }
 function hvSeoApply(path,params){
   const root=location.origin+hvRoot();
-  let title='HOPI VIRTUAL merch – trička, kšiltovky a doplňky | e-shop',desc=HV_SEO_DESC,canon=root,img=root+'logo-hero.png',type='website',ld=null;
+  let title='HOPI VIRTUAL – oficiální e-shop | trička a kšiltovky z ETS2',desc=HV_SEO_DESC,canon=root,img=root+'logo-hero.png',type='website',ld=null;
   if(path==='product'){
     const p=getProduct(params&&params.id);
     if(p){
@@ -9153,7 +9153,7 @@ function hvSpIcon(n,s=22){return `<svg width="${s}" height="${s}" viewBox="0 0 2
 const HV_SP={
   ridic:{
     tag:'Nábor řidičů', h1a:'Jezdi s námi', h1b:'v HOPI VIRTUAL.',
-    lead:'Jsme česko-slovenská virtuální firma v Euro Truck Simulatoru 2. Hledáme řidiče, kteří rádi jezdí v partě, chodí na konvoje a drží se pravidel.',
+    lead:'Jsme česko-slovenská virtuální firma v Euro Truck Simulatoru 2. Hledáme aktivní hráče, kteří rádi jezdí v partě, chodí na konvoje a drží se pravidel.',
     img:'spoluprace-ridic.jpg',
     perks:[['route','Pravidelné konvoje','Firemní jízdy po Evropě. Přidáš se, kdykoli máš čas.'],['chat','Parta na Discordu','CZ/SK komunita, rady pro nováčky a pokec i mimo jízdu.'],['chart','Statistiky v Trucky','Zakázky a najeté kilometry se ti počítají do firemních statistik.'],['shirt','Vlastní merch','Oblečení HOPI VIRTUAL přímo z našeho e-shopu.']],
     title:'Přihláška do firmy', sub:'Zabere to asi tři minuty.', send:'Odeslat přihlášku',
@@ -9432,7 +9432,7 @@ window.hvSpSubmit=async function(){
 function hvSpTeaser(){
   return `<section class="sp-teaser" aria-label="Spolupráce">
     <div class="sp-teaser-in">
-      <a class="sp-tc" href="spoluprace/ridic" onclick="event.preventDefault();go('spoluprace/ridic')"><span><b>Hledáme řidiče do firmy</b><span>Jezdi s námi konvoje v ETS2.</span></span><i class="sp-ta-btn">${hvSpIcon('arrow',24)}</i></a>
+      <a class="sp-tc" href="spoluprace/ridic" onclick="event.preventDefault();go('spoluprace/ridic')"><span><b>Hledáme aktivní hráče do firmy</b><span>Jezdi s námi konvoje v ETS2.</span></span><i class="sp-ta-btn">${hvSpIcon('arrow',24)}</i></a>
       <a class="sp-tc alt" href="spoluprace/firma" onclick="event.preventDefault();go('spoluprace/firma')"><span><b>Máte virtuální firmu?</b><span>Pojeďme spolu – konvoje, propagace, eventy.</span></span><i class="sp-ta-btn">${hvSpIcon('arrow',24)}</i></a>
     </div></section>`;
 }
@@ -9545,7 +9545,7 @@ function viewInfo({t='doprava'}={}){
       <p style="color:var(--muted);font-size:13px;margin-top:20px">💡 Měř podobné tričko co máš doma a porovnej.</p>
     `},
     'obchodni-podminky':{title:'Obchodní podmínky',html:`
-      <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Josef Kugler · Platné od 1. 11. 2026</p>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Josef Kugler · Platné od 1. 1. 2027</p>
       <div style="background:rgba(0,138,63,0.08);border-left:3px solid var(--green);padding:14px 18px;margin-bottom:24px;font-size:14px;line-height:1.7">
         <strong style="color:#fff">Prodávající:</strong><br>
         Josef Kugler<br>
@@ -9647,7 +9647,7 @@ function viewInfo({t='doprava'}={}){
       <p style="margin-top:16px;color:var(--muted);font-size:13px">Vzor podle nařízení vlády č. 363/2013 Sb. Podrobnosti o odstoupení jsou v <a onclick="go('info?t=obchodni-podminky')" style="color:var(--green-glow);cursor:pointer">obchodních podmínkách</a> (čl. 7) a na stránce <a onclick="go('info?t=vratky')" style="color:var(--green-glow);cursor:pointer">Vrácení a reklamace</a>.</p>
     `},
     'gdpr':{title:'Zásady ochrany osobních údajů',html:`
-      <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Platné od 1. 11. 2026 · V souladu s nařízením (EU) 2016/679 (GDPR)</p>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Platné od 1. 1. 2027 · V souladu s nařízením (EU) 2016/679 (GDPR)</p>
 
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:10px;margin-top:22px;text-transform:uppercase">1. Kdo zpracovává vaše údaje</h2>
       <p>Správcem osobních údajů je:</p>
@@ -9655,14 +9655,14 @@ function viewInfo({t='doprava'}={}){
       <p style="font-size:13px;color:var(--muted)">(dále jen „správce“ nebo „my“)</p>
 
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:10px;margin-top:22px;text-transform:uppercase">2. Jaké údaje zpracováváme</h2>
-      <ul style="padding-left:24px;line-height:1.8;margin-top:6px"><li><strong style="color:#fff">kontaktní a identifikační údaje</strong> – jméno a příjmení, e-mail, telefon,</li><li><strong style="color:#fff">doručovací a fakturační údaje</strong> – adresa nebo výdejní místo, u firem název, IČO a DIČ,</li><li><strong style="color:#fff">údaje o objednávkách</strong> – zboží, ceny, slevy, způsob platby a dopravy, stav objednávky, reklamace a vratky,</li><li><strong style="color:#fff">zákaznický účet</strong> – přihlašovací e-mail, heslo (jen v zašifrované podobě, nikdo z nás ho nevidí), uložené adresy, věrnostní úroveň vypočtená z vašich nákupů a souhlas s obchodními sděleními,</li><li><strong style="color:#fff">komunikace</strong> – e-maily a zprávy v chatu na webu,</li><li><strong style="color:#fff">přihlášky do virtuální firmy a žádosti o spolupráci</strong> – přezdívky (Discord, Steam, Trucky), věk, země a odpovědi z formuláře,</li><li><strong style="color:#fff">platební údaje</strong> – číslo karty zadáváte jen platební bráně GoPay, my ho nevidíme; dostáváme pouze výsledek platby. Při platbě kartou přímo v e-shopu zpracovává GoPay i technické údaje (IP adresa, prohlížeč, průběh platby) kvůli bezpečnosti platby.</li></ul>
+      <ul style="padding-left:24px;line-height:1.8;margin-top:6px"><li><strong style="color:#fff">kontaktní a identifikační údaje</strong> – jméno a příjmení, e-mail, telefon,</li><li><strong style="color:#fff">doručovací a fakturační údaje</strong> – adresa nebo výdejní místo, u firem název, IČO a DIČ,</li><li><strong style="color:#fff">údaje o objednávkách</strong> – zboží, ceny, slevy, způsob platby a dopravy, stav objednávky, reklamace a vratky,</li><li><strong style="color:#fff">odstoupení od smlouvy</strong> – údaje z online formuláře (jméno, e-mail, číslo objednávky, vracené zboží, nepovinně důvod) a číslo bankovního účtu pro vrácení peněz,</li><li><strong style="color:#fff">hodnocení objednávek</strong> – hvězdičky a text, které nám po doručení sami pošlete; u zveřejněného hodnocení se ukazuje jen křestní jméno a první písmeno příjmení (např. „Jan N.“),</li><li><strong style="color:#fff">zákaznický účet</strong> – přihlašovací e-mail, heslo (jen v zašifrované podobě, nikdo z nás ho nevidí), uložené adresy, věrnostní úroveň vypočtená z vašich nákupů a souhlas s obchodními sděleními,</li><li><strong style="color:#fff">komunikace</strong> – e-maily a zprávy v chatu na webu,</li><li><strong style="color:#fff">přihlášky do virtuální firmy a žádosti o spolupráci</strong> – přezdívky (Discord, Steam, Trucky), věk, země a odpovědi z formuláře,</li><li><strong style="color:#fff">platební údaje</strong> – číslo karty zadáváte jen platební bráně GoPay, my ho nevidíme; dostáváme pouze výsledek platby. Při platbě kartou přímo v e-shopu zpracovává GoPay i technické údaje (IP adresa, prohlížeč, průběh platby) kvůli bezpečnosti platby.</li></ul>
       <p style="margin-top:10px">Návštěvnost webu měříme anonymně – viz čl. 6. Takové údaje nelze přiřadit konkrétní osobě.</p>
 
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:10px;margin-top:22px;text-transform:uppercase">3. Proč údaje potřebujeme a na jakém základě</h2>
-      <ul style="padding-left:24px;line-height:1.8;margin-top:6px"><li><strong style="color:#fff">vyřízení, zaplacení a doručení objednávky, reklamace a vratky</strong> – plnění smlouvy,</li><li><strong style="color:#fff">zákaznický účet a věrnostní program</strong> – plnění smlouvy (podmínky v obchodních podmínkách),</li><li><strong style="color:#fff">vystavení faktury, účetnictví a daně</strong> – zákonná povinnost,</li><li><strong style="color:#fff">zákaznická podpora</strong> (e-mail, telefon, chat) – plnění smlouvy, případně oprávněný zájem odpovědět na váš dotaz,</li><li><strong style="color:#fff">vyřízení přihlášky do virtuální firmy HOPI VIRTUAL nebo žádosti o spolupráci</strong> – oprávněný zájem odpovědět vám a domluvit se (kontaktujeme vás přes Discord),</li><li><strong style="color:#fff">zasílání novinek a slev e-mailem (newsletter)</strong> – váš souhlas, který můžete kdykoli odvolat,</li><li><strong style="color:#fff">bezpečnost webu, ochrana před podvody a uplatnění našich nároků</strong> – oprávněný zájem,</li><li><strong style="color:#fff">anonymní statistika návštěvnosti</strong> – oprávněný zájem zlepšovat e-shop.</li></ul>
+      <ul style="padding-left:24px;line-height:1.8;margin-top:6px"><li><strong style="color:#fff">vyřízení, zaplacení a doručení objednávky, reklamace a vratky</strong> – plnění smlouvy,</li><li><strong style="color:#fff">zákaznický účet a věrnostní program</strong> – plnění smlouvy (podmínky v obchodních podmínkách),</li><li><strong style="color:#fff">vyřízení odstoupení od smlouvy a vrácení peněz</strong> – zákonná povinnost (občanský zákoník),</li><li><strong style="color:#fff">vystavení faktury, účetnictví a daně</strong> – zákonná povinnost,</li><li><strong style="color:#fff">žádost o hodnocení po doručení a zveřejnění hodnocení na webu</strong> – oprávněný zájem ukázat skutečné zkušenosti zákazníků; žádostí se odhlásíte odkazem v e-mailu a o skrytí nebo smazání hodnocení můžete kdykoli požádat,</li><li><strong style="color:#fff">zákaznická podpora</strong> (e-mail, telefon, chat) – plnění smlouvy, případně oprávněný zájem odpovědět na váš dotaz,</li><li><strong style="color:#fff">vyřízení přihlášky do virtuální firmy HOPI VIRTUAL nebo žádosti o spolupráci</strong> – oprávněný zájem odpovědět vám a domluvit se (kontaktujeme vás přes Discord),</li><li><strong style="color:#fff">zasílání novinek a slev e-mailem (newsletter)</strong> – váš souhlas, který můžete kdykoli odvolat,</li><li><strong style="color:#fff">bezpečnost webu, ochrana před podvody a uplatnění našich nároků</strong> – oprávněný zájem,</li><li><strong style="color:#fff">anonymní statistika návštěvnosti</strong> – oprávněný zájem zlepšovat e-shop.</li></ul>
 
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:10px;margin-top:22px;text-transform:uppercase">4. Jak dlouho údaje uchováváme</h2>
-      <ul style="padding-left:24px;line-height:1.8;margin-top:6px"><li><strong style="color:#fff">faktury a účetní záznamy:</strong> 10 let (zákon o účetnictví a daňové předpisy),</li><li><strong style="color:#fff">objednávky, reklamace a komunikace k nim:</strong> 3 roky od vyřízení objednávky (promlčecí lhůta),</li><li><strong style="color:#fff">zákaznický účet:</strong> do jeho zrušení – objednávky pak zůstávají jen po dobu uvedenou výše,</li><li><strong style="color:#fff">newsletter:</strong> do odvolání souhlasu,</li><li><strong style="color:#fff">zprávy v chatu:</strong> nejdéle 1 rok,</li><li><strong style="color:#fff">přihlášky do firmy a žádosti o spolupráci:</strong> po dobu členství nebo spolupráce, jinak nejdéle 1 rok od odeslání,</li><li><strong style="color:#fff">anonymní statistika návštěvnosti:</strong> nejdéle 25 měsíců.</li></ul>
+      <ul style="padding-left:24px;line-height:1.8;margin-top:6px"><li><strong style="color:#fff">faktury a účetní záznamy:</strong> 10 let (zákon o účetnictví a daňové předpisy),</li><li><strong style="color:#fff">objednávky, reklamace, odstoupení od smlouvy a komunikace k nim:</strong> 3 roky od vyřízení objednávky (promlčecí lhůta),</li><li><strong style="color:#fff">hodnocení objednávek:</strong> po dobu zveřejnění, nejdéle do vaší žádosti o smazání,</li><li><strong style="color:#fff">zákaznický účet:</strong> do jeho zrušení – objednávky pak zůstávají jen po dobu uvedenou výše,</li><li><strong style="color:#fff">newsletter:</strong> do odvolání souhlasu,</li><li><strong style="color:#fff">zprávy v chatu:</strong> nejdéle 1 rok,</li><li><strong style="color:#fff">přihlášky do firmy a žádosti o spolupráci:</strong> po dobu členství nebo spolupráce, jinak nejdéle 1 rok od odeslání,</li><li><strong style="color:#fff">anonymní statistika návštěvnosti:</strong> nejdéle 25 měsíců.</li></ul>
       <p style="margin-top:10px">Po uplynutí lhůt údaje smažeme nebo anonymizujeme.</p>
 
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:10px;margin-top:22px;text-transform:uppercase">5. Komu údaje předáváme</h2>
@@ -9693,7 +9693,7 @@ function viewInfo({t='doprava'}={}){
 
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin-bottom:10px;margin-top:22px;text-transform:uppercase">10. Kontakt</h2>
       <p>S dotazy a žádostmi k osobním údajům se obracejte na e-mail <a href="mailto:eshophopivirtual@gmail.com" style="color:var(--green-glow)">eshophopivirtual@gmail.com</a> nebo telefon <a href="tel:+420731846021" style="color:var(--green-glow)">+420 731 846 021</a>.</p>
-      <p style="margin-top:24px;color:var(--muted);font-size:13px">Tyto zásady můžeme aktualizovat; aktuální verze je vždy na tomto webu. Josef Kugler · Platné od 1. 11. 2026</p>
+      <p style="margin-top:24px;color:var(--muted);font-size:13px">Tyto zásady můžeme aktualizovat; aktuální verze je vždy na tomto webu. Josef Kugler · Platné od 1. 1. 2027 (doplněno odstoupení od smlouvy a hodnocení objednávek)</p>
     `},
     'cookies':{title:'Zásady cookies',html:`
       <h2 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin-bottom:14px;margin-top:24px;text-transform:uppercase;margin-top:20px">🍪 Co jsou cookies?</h2>
@@ -10003,6 +10003,7 @@ function hvAllNav(){
       {view:'monetize',label:'Slevy a upsell',icon:'tag',bg:'#FF9500'},
       {view:'loyalty',label:'Věrnostní program',icon:'star',bg:'#FFCC00'},
       {view:'emails',label:'E-maily',icon:'mail',bg:'#007AFF'},
+      {view:'feeds',label:'Google a srovnávače',icon:'search',bg:'#34C759'},
     ]},
     {id:'kvalita',label:'Kvalita',icon:'star',bg:'#FFCC00',fill:true,children:[
       {view:'complaints',label:'Reklamace',icon:'alert',bg:'#FF3B30',badge:complaintsPending},
@@ -10304,6 +10305,14 @@ const HV_ADMIN_CSS=`
 .hv-item{gap:12px}
 .hv-children{margin-left:26px!important}
 
+.iv-sec{display:flex;gap:10px;align-items:flex-start}.iv-sec svg{flex-shrink:0;margin-top:2px}.iv-sec code{font-size:12.5px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;word-break:break-all}
+.pt-last{margin:4px 18px 8px}.pt-link{color:#007aff;text-decoration:underline;cursor:pointer}.pt-setup{margin:4px 16px 14px}.pt-setup>summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}.pt-setup code{font-size:12.5px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px}
+.cf-h{font-size:12.5px;color:#6e6e73;line-height:1.35}
+.fd-url{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(60,60,67,.1);flex-wrap:wrap}
+.fd-url>div:first-child{flex:1 1 240px;min-width:0}.fd-url b{display:block;font-size:15px}.fd-url code{display:block;font-size:13px;color:#6e6e73;word-break:break-all;margin-top:2px}
+.fd-act{display:flex;gap:8px;flex-wrap:wrap}.fd-off{font-size:12px;color:#8a5100;background:color-mix(in srgb,#FF9500 13%,white);border-radius:999px;padding:3px 10px}
+.fd-ex{margin:4px 16px 10px}.fd-ex summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.fd-list{display:grid;gap:2px;max-height:280px;overflow:auto;border:1px solid rgba(60,60,67,.12);border-radius:10px;background:#fff}
 .gp-info{background:color-mix(in srgb,#34C759 11%,white);color:#1E5E2E;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:10px}
 .gp-info.warn{background:color-mix(in srgb,#FF9500 13%,white);color:#7a4a00}
 .gp-st{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-weight:600;font-size:12.5px;white-space:nowrap} .gp-st i{width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -11976,6 +11985,78 @@ window.hvAnnDel=async function(id){
   await hvSave('hopi_announcements',getAnnouncements().filter(x=>x.id!==id),'Smazáno'); viewAdmin();
 };
 window.hvAnnPreview=function(id){const a=getAnnouncements().find(x=>x.id===id); if(a)hvAnnOpen(a,true)};
+// ===== Produktové feedy (Google Merchant Center, Zboží.cz) =====
+// XML vyrábí Netlify Edge Function seo.ts (/feed/google.xml, /feed/zbozi.xml) z produktů a nastavení shopu.
+// Tady se jen zapíná/vypíná a nastavuje (app_settings.feed_config). Stejná pravidla jako feedItems() v seo.ts.
+function hvFeedCfg(){const c=getAppSetting('feed_config',null);return Object.assign({enabled:true,google:true,zbozi:true,brand:'',handlingDays:2,exclude:[]},c&&typeof c==='object'?c:{})}
+function hvFeedCount(cfg){
+  const ex=new Set((cfg.exclude||[]).map(Number));let items=0,prods=0;const noImg=[];
+  getProducts().forEach(p=>{
+    if(!p||!p.name||p.hidden||ex.has(Number(p.id))||!(Number(p.price)>0))return;
+    const ims=(Array.isArray(p.images)&&p.images.length?p.images:(p.photo?[p.photo]:[])).filter(u=>/^https?:\/\//i.test(String(u)));
+    if(!ims.length){noImg.push(p.name);return}
+    const sz=String(p.sizes||'').split('/').map(x=>x.trim()).filter(Boolean);
+    prods++;items+=sz.length>1&&!/^one size$/i.test(sz[0])?sz.length:1;
+  });
+  return {items,prods,noImg};
+}
+function hvFeedBase(){return (typeof HOPI_IS_STAGE!=='undefined'&&HOPI_IS_STAGE)?'https://eshophopivirtual.com':location.origin}
+function viewFeeds(){
+  const c=hvFeedCfg(),n=hvFeedCount(c),base=hvFeedBase(),stage=typeof HOPI_IS_STAGE!=='undefined'&&HOPI_IS_STAGE;
+  const shop=(getSettings().shopName||'HOPI VIRTUAL');
+  const url=k=>base+'/feed/'+k+'.xml';
+  const row=(k,label,on)=>`<div class="fd-url"><div><b>${label}</b><code>${escapeHtml(url(k))}</code></div><div class="fd-act"><button class="ovw-btn sm" onclick="hvRcCopy('${escapeHtml(url(k))}')">${hvIcon('copy',14)} Kopírovat</button>${stage?'':`<a class="ovw-btn sm" href="${escapeHtml(url(k))}" target="_blank" rel="noopener">${hvIcon('external',14)} Otevřít</a>`}</div>${on?'':'<span class="fd-off">vypnuto</span>'}</div>`;
+  const prods=getProducts().filter(p=>p&&p.name&&!p.hidden);
+  const on=c.enabled!==false;
+  return `
+  <div class="hv-dash cmp">
+    ${hvPageHead('Google a srovnávače','Produkty zdarma v Google Nákupech a na Zboží.cz')}
+    ${stage?`<div class="gp-info warn"><b>Testovací prostředí:</b> feedy vyrábí server ostrého webu, tady se jen nastavují. Adresy níže proto vedou na ostrý web.</div>`:''}
+    <div class="hv-panel">
+      ${hvCpHead('Feedy',on?`${n.items} ${n.items===1?'položka':n.items>=2&&n.items<=4?'položky':'položek'} z ${n.prods} ${n.prods===1?'produktu':'produktů'}`:'vypnuto',hvStatusPill(on,'Zapnuto','Vypnuto'))}
+      <div class="pm-list">
+        <label class="pm-row sm"><span class="pm-txt"><b>Zveřejňovat produktové feedy</b><small>Seznam produktů s cenou, skladem a fotkami pro vyhledávače. Obsahuje jen to, co je vidět i na webu.</small></span>${hvSw('fd_on',on,'Zveřejňovat produktové feedy')}</label>
+        <label class="pm-row sm"><span class="pm-txt"><b>Google Merchant Center</b><small>Google Nákupy, obrázky a karty produktů ve vyhledávání</small></span>${hvSw('fd_google',c.google!==false,'Feed pro Google')}</label>
+        <label class="pm-row sm"><span class="pm-txt"><b>Zboží.cz</b><small>srovnávač Seznamu, použije ho i Sklik</small></span>${hvSw('fd_zbozi',c.zbozi!==false,'Feed pro Zboží.cz')}</label>
+      </div>
+      <div class="cf-grid">
+        <div class="cf"><label for="fd_brand">Značka u produktů</label><input type="text" id="fd_brand" value="${escapeHtml(c.brand||'')}" placeholder="${escapeHtml(shop)}" maxlength="70"><small class="cf-h">Prázdné = název shopu</small></div>
+        <div class="cf"><label for="fd_days">Odeslání do (pracovních dnů)</label><input type="number" id="fd_days" value="${Number(c.handlingDays??2)}" min="0" max="10" inputmode="numeric"><small class="cf-h">Kolik dní od objednávky zboží odchází</small></div>
+      </div>
+      ${n.noImg.length?`<div class="gp-info warn"><b>Bez fotky (do feedu nepůjdou):</b> ${n.noImg.map(escapeHtml).join(', ')}</div>`:''}
+      ${prods.length?`<details class="fd-ex"><summary>Vynechat produkty z feedu${(c.exclude||[]).length?` (${(c.exclude||[]).length})`:''}</summary><div class="fd-list">${prods.map(p=>`<label class="aw-check"><input type="checkbox" class="fd-exc" value="${Number(p.id)}" ${(c.exclude||[]).map(Number).includes(Number(p.id))?'checked':''}><span>${escapeHtml(p.name)}</span></label>`).join('')}</div></details>`:''}
+      <div class="pm-actions"><button class="ovw-btn primary" onclick="hvFeedSave()">Uložit</button></div>
+    </div>
+    <div class="hv-panel">
+      ${hvCpHead('Adresy feedů','tyhle odkazy vložíš do Google a Zboží.cz')}
+      ${row('google','Google Merchant Center',on&&c.google!==false)}
+      ${row('zbozi','Zboží.cz',on&&c.zbozi!==false)}
+      <p class="hv-note">Feed se aktualizuje sám – cena, sklad i nové produkty se propíšou do hodiny. Velikosti jdou jako varianty jednoho produktu.</p>
+    </div>
+    <details class="hv-panel cp-det">
+      <summary class="hv-panelhead"><div class="ovw-title"><h2>Jak napojit</h2><span>jednorázově, asi 20 minut, zdarma</span></div><span class="pv-tag">rozbalit</span></summary>
+      <ol class="sh-steps">
+        <li><b>Google Merchant Center</b><span>Otevři <a href="https://merchants.google.com" target="_blank" rel="noopener">merchants.google.com</a> a přihlas se stejným Google účtem jako do Search Console. Vyplň firmu, ověř web (půjde přes Search Console) a doplň dopravu a vrácení (14 dní).</span></li>
+        <li><b>Přidej zdroj produktů</b><span>Produkty → Zdroje dat → Přidat zdroj → „Přidat produkty ze souboru“ → zadej adresu Google feedu výše, načítání denně.</span></li>
+        <li><b>Zboží.cz</b><span>Na <a href="https://admin.zbozi.cz" target="_blank" rel="noopener">admin.zbozi.cz</a> se přihlas Seznam účtem, přidej provozovnu (e-shop) a jako XML feed vlož adresu feedu pro Zboží.cz. Neplacené zobrazení je zdarma.</span></li>
+        <li><b>Počkej na kontrolu</b><span>Google i Zboží.cz feed zkontrolují (obvykle 1–3 dny) a napíšou, kdyby něco chybělo.</span></li>
+      </ol>
+    </details>
+  </div>`;
+}
+window.hvFeedSave=function(){
+  const c=hvFeedCfg();
+  c.enabled=document.getElementById('fd_on').checked;
+  c.google=document.getElementById('fd_google').checked;
+  c.zbozi=document.getElementById('fd_zbozi').checked;
+  c.brand=document.getElementById('fd_brand').value.trim().slice(0,70);
+  const d=parseInt(document.getElementById('fd_days').value,10);
+  c.handlingDays=Number.isFinite(d)?Math.max(0,Math.min(10,d)):2;
+  c.exclude=[...document.querySelectorAll('.fd-exc:checked')].map(x=>Number(x.value));
+  saveAppSetting('feed_config',c);
+  showToast('Nastavení feedů uloženo');
+  viewAdmin();
+};
 function viewAnnouncements(){
   const list=getAnnouncements().slice().sort((x,y)=>(y.updatedAt||0)-(x.updatedAt||0));
   const fmt=d=>d?new Date(d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
@@ -12229,6 +12310,7 @@ function viewAdmin(){
           adminView==='overview'?viewAdminOverview():
           adminView==='econ'?viewEconomy():
           adminView==='announce'?viewAnnouncements():
+          adminView==='feeds'?viewFeeds():
           adminView==='investments'?viewInvestments():
           adminView==='opex'?viewOpex():
           adminView==='orders'||adminView==='ordersOverview'?viewOrdersOverview():
@@ -15472,8 +15554,55 @@ function viewShippingSettings(){
         <div class="pm-actions"><button class="ovw-btn" onclick="openBalikovnaModal()">Vyzkoušet výběr</button><button class="ovw-btn" onclick="saveDopravaBalikovnaContract()">Uložit smlouvu</button></div>
       </div>
     </div>
+    ${hvTrackPanel()}
   </div>`;
 }
+// ===== Automatické „Doručeno“ ze Zásilkovny (edge funkce packeta-tracking + plánovač pg_cron) =====
+function hvTrackCfg(){const c=getAppSetting('packeta_tracking',null);return c&&typeof c==='object'?c:{}}
+function hvTrackPanel(){
+  const c=hvTrackCfg(),on=c.enabled===true,lr=c.lastResult,stage=typeof HOPI_IS_STAGE!=='undefined'&&HOPI_IS_STAGE;
+  const when=t=>t?new Date(t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const waiting=getOrders().filter(o=>o.status==='shipped'&&/zasilkovna/.test(String(o.ship||''))).length;
+  const last=lr?`Naposledy ${when(lr.at)}${lr.manual?' (ručně)':''}: zkontrolováno ${lr.checked}, doručeno ${lr.delivered}${lr.errors?`, chyby ${lr.errors}`:''}${lr.noPacket?`, bez zásilky ${lr.noPacket}`:''}.`:'Zatím neproběhla žádná kontrola.';
+  const probs=lr&&Array.isArray(lr.problems)&&lr.problems.length?`<div class="gp-info warn"><b>Zásilky s problémem:</b> ${lr.problems.map(p=>`<a onclick="adminOrderId='${escapeHtml(p.id)}';viewAdmin()" class="pt-link">${escapeHtml(p.id)}</a> – ${escapeHtml(p.text||('kód '+p.code))}`).join(' · ')}</div>`:'';
+  return `
+    <div class="hv-panel" id="ptPanel">
+      ${hvCpHead('Automatické „Doručeno“','Zásilkovna sama hlásí vyzvednuté balíky',hvStatusPill(on,'Zapnuto','Vypnuto'))}
+      <div class="pm-list">
+        <label class="pm-row sm"><span class="pm-txt"><b>Přepínat objednávky na „Doručeno“ automaticky</b><small>Každé 2 hodiny přes den se e-shop zeptá Zásilkovny na odeslané balíky. Když si je zákazník vyzvedne, objednávka se přepne na Doručeno a odejde e-mail se žádostí o hodnocení. Vrácené balíky jen nahlásí.</small></span>${hvSw('pt_on',on,'Automatické Doručeno','onchange="hvTrackToggle(this.checked)"')}</label>
+      </div>
+      <p class="hv-note pt-last">${escapeHtml(last)}${waiting?` Teď čeká ${waiting} ${waiting===1?'odeslaná objednávka':waiting<5?'odeslané objednávky':'odeslaných objednávek'}.`:''}</p>
+      ${probs}
+      <div class="pm-actions">${stage?'<span class="hv-note" style="margin:0">Na testovacím webu se Zásilkovna nevolá – kontrola běží jen na ostrém.</span>':`<button class="ovw-btn" id="ptRun" onclick="hvTrackRun()">${hvIcon('refresh',15)} Zkontrolovat teď</button>`}</div>
+      <details class="cp-det pt-setup"><summary>Jednorázové nastavení (10 minut)</summary>
+        <ol class="sh-steps">
+          <li><b>Nasaď funkci</b><span>Supabase → Edge Functions → nová funkce <code>packeta-tracking</code>, vlož kód z balíku, u funkce vypni „Verify JWT“. Heslo k API Zásilkovny (<code>PACKETA_API_PASSWORD</code>) už v Secrets je.</span></li>
+          <li><b>Zapni plánovač</b><span>Supabase → Database → Extensions → zapni <code>pg_cron</code> a <code>pg_net</code>.</span></li>
+          <li><b>Spusť SQL</b><span>SQL Editor → vlož obsah <code>hopi-packeta-tracking.sql</code> → Run. Kontrola pak běží sama každé 2 hodiny od 7 do 21 h.</span></li>
+          <li><b>Zapni přepínač výše</b><span>a klikni na „Zkontrolovat teď“ – ukáže, kolik zásilek našel.</span></li>
+        </ol>
+      </details>
+    </div>`;
+}
+window.hvTrackToggle=function(on){
+  const c=hvTrackCfg();c.enabled=!!on;saveAppSetting('packeta_tracking',c);
+  showToast(on?'Automatické Doručeno zapnuto':'Automatické Doručeno vypnuto');
+  const p=document.getElementById('ptPanel');if(p)p.outerHTML=hvTrackPanel();
+};
+window.hvTrackRun=async function(){
+  const b=document.getElementById('ptRun');if(b){b.disabled=true;b.innerHTML='<span class="hv-spin"></span> Kontroluji…'}
+  try{
+    const tok=await hvUserToken();
+    const res=await fetch(SUPABASE_URL+'/functions/v1/packeta-tracking',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'x-user-token':tok||''},body:'{"source":"admin"}'});
+    const d=await res.json().catch(()=>({}));
+    if(res.status===404&&!d.error)throw new Error('Funkce packeta-tracking ještě není nasazená');
+    if(!res.ok||!d.ok)throw new Error(d.error||('Server vrátil chybu '+res.status));
+    const n=(d.delivered||[]).length;
+    showToast(n?`✅ Doručeno ${n} ${n===1?'objednávka':n<5?'objednávky':'objednávek'}`:`Zkontrolováno ${d.checked||0}, zatím nic nového`);
+    try{await syncOrdersFromSupabase();await loadAppSettings()}catch(e){}
+  }catch(e){showToast('❌ '+(e.message||e),'error')}
+  viewAdmin();
+};
 window.hvSaveShipping=async function(){
   const g=id=>document.getElementById(id);
   const num=(id,def)=>{const v=g(id)?g(id).value:'';return v===''?def:Math.max(0,Math.round(Number(v)||0))};
@@ -17127,20 +17256,36 @@ window.deleteComplaint=function(id){
 }
 
 // ============== INVOICES (iDoklad) ==============
+// Klíče k API iDokladu jsou JEN v Supabase Secrets (IDOKLAD_CLIENT_ID / IDOKLAD_CLIENT_SECRET) – funkce
+// idoklad-create-invoice i send-notification je berou odtud. Do nastavení ani do prohlížeče se neukládají.
+const HV_INV_SECRET_KEYS=['clientId','clientSecret'];
+function hvInvStrip(c){const o=Object.assign({},c||{});HV_INV_SECRET_KEYS.forEach(k=>delete o[k]);return o}
 function getInvoiceConfig(){
   const fromSupabase=getAppSetting('invoice_config',null);
-  if(fromSupabase)return fromSupabase;
-  return JSON.parse(localStorage.getItem('hopi_invoice_config')||'{"provider":"idoklad","clientId":"","clientSecret":"","enabled":false,"autoIssue":false,"sendInvoiceEmail":false,"companyName":"HOPI VIRTUAL s.r.o.","companyIco":"","companyDic":"","companyAddress":""}');
+  if(fromSupabase)return hvInvStrip(fromSupabase);
+  return hvInvStrip(JSON.parse(localStorage.getItem('hopi_invoice_config')||'{"provider":"idoklad","enabled":false,"autoIssue":false,"sendInvoiceEmail":false,"companyName":"","companyIco":"","companyDic":"","companyAddress":""}'));
 }
 function setInvoiceConfig(c){
+  c=hvInvStrip(c);
   localStorage.setItem('hopi_invoice_config',JSON.stringify(c));
   saveAppSetting('invoice_config',c);
+}
+// Jednorázový úklid: starší verze adminu ukládala klíče do app_settings → přepsat bez nich
+function hvInvPurgeKeys(){
+  try{
+    const raw=getAppSetting('invoice_config',null),ls=JSON.parse(localStorage.getItem('hopi_invoice_config')||'null');
+    const has=o=>o&&HV_INV_SECRET_KEYS.some(k=>o[k]);
+    if(ls&&HV_INV_SECRET_KEYS.some(k=>k in ls))localStorage.setItem('hopi_invoice_config',JSON.stringify(hvInvStrip(ls)));
+    if(has(raw)&&getAdminUser()){saveAppSetting('invoice_config',hvInvStrip(raw));return true}
+  }catch(e){}
+  return false;
 }
 function getInvoicesLog(){return JSON.parse(localStorage.getItem('hopi_invoices_log')||'[]')}
 function setInvoicesLog(l){localStorage.setItem('hopi_invoices_log',JSON.stringify(l))}
 
 let hvInvSettingsOpen=null;
 function viewInvoicesAdmin(){
+  hvInvPurgeKeys();
   const config=getInvoiceConfig();
   const invoicesLog=getInvoicesLog();
   const orders=getOrders().filter(o=>o.status!=='cancelled');
@@ -17201,17 +17346,14 @@ function viewInvoicesAdmin(){
     <details class="hv-panel iv-settings" ${open?'open':''} ontoggle="hvInvSettingsOpen=this.open">
       <summary class="hv-panelhead" style="cursor:pointer"><div class="ovw-title"><h2>Nastavení iDokladu</h2><span>${config.enabled?'připojeno':'nenastaveno'}</span></div><span class="pv-tag iv-more"><span class="iv-o">skrýt</span><span class="iv-c">zobrazit</span></span></summary>
       <div class="iv-body">
-        ${config.enabled?'':`<div class="gp-info warn"><b>Jak připojit:</b> v iDokladu otevři <b>Nastavení → API</b>, vytvoř aplikaci, zkopíruj <b>Client ID</b> a <b>Client Secret</b>, vlož je níže, zapni fakturaci a ulož.</div>`}
+        ${config.enabled?'':`<div class="gp-info warn"><b>Jak připojit:</b> v iDokladu otevři <b>Nastavení → API</b> a vytvoř aplikaci. <b>Client ID</b> a <b>Client Secret</b> vlož v Supabase do <b>Edge Functions → Secrets</b> (viz níže), pak tady zapni fakturaci a ulož.</div>`}
         <div class="iv-switches">
           ${sw('inv_enabled',config.enabled,'Zapnout fakturaci přes iDoklad','U objednávek půjde vystavit fakturu jedním klikem.')}
           ${sw('inv_auto',config.autoIssue,'Vystavit automaticky','Faktura se vytvoří sama, jakmile objednávku posuneš do „Odesláno“.')}
           ${getEmailConfig().mode==='resend'?sw('inv_send_email',config.sendInvoiceEmail,'Přiložit fakturu k e-mailu „Odesláno“','PDF z iDokladu půjde v příloze e-mailu o odeslání – zákazníkovi nepřijde žádný e-mail navíc. Potřebuje zapnuté automatické vystavení.'):sw('inv_send_email',config.sendInvoiceEmail,'Poslat fakturu zákazníkovi e-mailem','iDoklad pošle PDF při odeslání zásilky (potřebuje zapnuté automatické vystavení).')}
         </div>
         <div class="an-l">Přístup k API iDokladu</div>
-        <div class="ec-form" style="padding:0">
-          <div class="ovw-f grow"><label for="inv_clientId">Client ID</label><input type="text" id="inv_clientId" value="${escapeHtml(config.clientId)}" placeholder="např. 1a2b3c4d-…" autocomplete="off"></div>
-          <div class="ovw-f grow"><label for="inv_clientSecret">Client Secret</label><input type="password" id="inv_clientSecret" value="${escapeHtml(config.clientSecret)}" placeholder="••••••••••••" autocomplete="new-password"></div>
-        </div>
+        <div class="gp-info iv-sec">${hvIcon('lock',16)} <span>Klíče jsou uložené bezpečně v <b>Supabase → Edge Functions → Secrets</b> pod názvy <code>IDOKLAD_CLIENT_ID</code> a <code>IDOKLAD_CLIENT_SECRET</code>. Do prohlížeče ani do nastavení se nedostanou. Novou hodnotu přepíšeš tamtéž.</span></div>
         <div class="an-l">Údaje tvojí firmy na faktuře</div>
         <div class="ec-form" style="padding:0">
           <div class="ovw-f grow"><label for="inv_companyName">Název firmy</label><input type="text" id="inv_companyName" value="${escapeHtml(config.companyName)}" placeholder="např. Josef Kugler"></div>
@@ -17231,8 +17373,6 @@ window.saveInvoiceConfig=function(){
     enabled:document.getElementById('inv_enabled').checked,
     autoIssue:document.getElementById('inv_auto').checked,
     sendInvoiceEmail:document.getElementById('inv_send_email').checked,
-    clientId:document.getElementById('inv_clientId').value.trim(),
-    clientSecret:document.getElementById('inv_clientSecret').value.trim(),
     companyName:document.getElementById('inv_companyName').value.trim(),
     companyIco:document.getElementById('inv_companyIco').value.trim(),
     companyDic:document.getElementById('inv_companyDic').value.trim(),
